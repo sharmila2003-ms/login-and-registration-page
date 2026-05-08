@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Auth Portal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-card">
+        
+        <h1 style="text-align: center;">Create Account</h1>
+        <p style="text-align: center;" class="subtitle">Join now and access your personalized space.</p>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="John Doe"
+              autocomplete="name"
+              required
+            />
+            <small class="error-message" id="fullNameError"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="registerEmail">Email</label>
+            <input
+              type="email"
+              id="registerEmail"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <small class="error-message" id="registerEmailError"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="1234567890"
+              autocomplete="tel"
+              required
+            />
+            <small class="error-message" id="phoneError"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="registerPassword">Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="registerPassword"
+                name="password"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="registerPassword"
+                aria-label="Show or hide password"
+              >
+                Show
+              </button>
+            </div>
+            <small class="error-message" id="registerPasswordError"></small>
+
+            <div class="password-strength">
+              <div class="strength-bar">
+                <span id="strengthFill"></span>
+              </div>
+              <small id="strengthText">Strength: Too weak</small>
+            </div>
+
+            <ul class="password-rules" id="passwordRules">
+              <li id="ruleLength">Minimum 8 characters</li>
+              <li id="ruleUpper">At least one uppercase letter</li>
+              <li id="ruleLower">At least one lowercase letter</li>
+              <li id="ruleNumber">At least one number</li>
+              <li id="ruleSpecial">At least one special character</li>
+            </ul>
+          </div>
+
+          <div class="field-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+                aria-label="Show or hide confirm password"
+              >
+                Show
+              </button>
+            </div>
+            <small class="error-message" id="confirmPasswordError"></small>
+          </div>
+
+          <button type="submit" class="btn-primary" id="registerBtn">
+            Register
+          </button>
+          <p class="feedback-message" id="registerFeedback" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-auth">
+          Already have an account?
+          <a href="index.html" class="link-text">Sign in</a>
+        </p>
+      </section>
+    </main>
+
+    <div class="modal-overlay hidden" id="successModal" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2>Registration Successful</h2>
+        <p>Your account has been created. Redirecting to login page...</p>
+        <button type="button" class="btn-primary" id="goToLoginBtn">Go to Login</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
